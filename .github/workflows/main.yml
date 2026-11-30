@@ -17,10 +17,11 @@ jobs:
       - name: Vendos Fjalekalimin dhe Shfaq ID-ne
         run: |
           $rd = "C:\Program Files\RustDesk\rustdesk.exe"
-          & $rd --password "Admin2026!"
-          Start-Sleep -Seconds 3
+          Start-Process -FilePath $rd -ArgumentList "--password", "Admin2026!" -NoNewWindow -Wait
+          Start-Sleep -Seconds 5
+          $cfg = Get-ChildItem -Path "C:\Users", "C:\Windows\ServiceProfiles" -Filter "RustDesk.toml" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           echo "==============================="
-          echo "ID e RustDesk: $(& $rd --get-id)"
+          Select-String -Path $cfg.FullName -Pattern "^id\s*="
           echo "Password: Admin2026!"
           echo "==============================="
 
