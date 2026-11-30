@@ -14,15 +14,18 @@ jobs:
           Start-Process -FilePath ".\rustdesk.exe" -ArgumentList "--silent-install"
           Start-Sleep -Seconds 25
 
-      - name: Vendos ID dhe Fjalekalim
+      - name: Nis RustDesk dhe Shfaq ID-ne e Vertete
         run: |
           $rd = "C:\Program Files\RustDesk\rustdesk.exe"
-          Start-Process -FilePath $rd -ArgumentList "--set-id", "987654321"
-          Start-Sleep -Seconds 3
+          Start-Process -FilePath $rd
+          Start-Sleep -Seconds 10
           Start-Process -FilePath $rd -ArgumentList "--password", "Admin2026!"
           Start-Sleep -Seconds 3
-          Restart-Service -Name "RustDesk" -Force -ErrorAction SilentlyContinue
-          Start-Sleep -Seconds 5
+          $id = & $rd --get-id | Out-String
+          echo "==============================="
+          echo "ID E VERTETE: $id"
+          echo "Password: Admin2026!"
+          echo "==============================="
 
       - name: Mbaje PC-ne ndezur
         run: |
