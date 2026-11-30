@@ -1,0 +1,29 @@
+name: Windows 2022 RustDesk
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rustdesk:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - name: Shkarko dhe Instalo RustDesk
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/rustdesk/rustdesk/releases/download/1.3.7/rustdesk-1.3.7-x86_64.exe" -OutFile "rustdesk.exe"
+          Start-Process -FilePath ".\rustdesk.exe" -ArgumentList "--silent-install" -Wait
+          Start-Sleep -Seconds 10
+
+      - name: Vendos Fjalekalimin dhe Shfaq ID-ne
+        run: |
+          $rd = "C:\Program Files\RustDesk\rustdesk.exe"
+          & $rd --password "Admin2026!"
+          Start-Sleep -Seconds 3
+          echo "==============================="
+          echo "ID e RustDesk: $(& $rd --get-id)"
+          echo "Password: Admin2026!"
+          echo "==============================="
+
+      - name: Mbaje PC-ne ndezur
+        run: |
+          Start-Sleep -Seconds 21500
