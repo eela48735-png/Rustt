@@ -11,17 +11,18 @@ jobs:
       - name: Shkarko dhe Instalo RustDesk
         run: |
           curl.exe -L -s -o rustdesk.exe "https://github.com/rustdesk/rustdesk/releases/download/1.3.7/rustdesk-1.3.7-x86_64.exe"
-          Start-Process -FilePath ".\rustdesk.exe" -ArgumentList "--silent-install"
-          Start-Sleep -Seconds 25
+          Start-Process -FilePath ".\rustdesk.exe" -ArgumentList "--silent-install" -Wait
+          Start-Sleep -Seconds 15
 
-      - name: Vendos Fjalekalimin dhe Shfaq ID-ne
+      - name: Vendos ID dhe Fjalekalim
         run: |
           $rd = "C:\Program Files\RustDesk\rustdesk.exe"
-          Start-Process -FilePath $rd -ArgumentList "--password", "Admin2026!" -NoNewWindow -Wait
+          Start-Process -FilePath $rd -ArgumentList "--set-id", "987654321" -Wait
+          Start-Process -FilePath $rd -ArgumentList "--password", "Admin2026!" -Wait
+          Restart-Service -Name "RustDesk" -Force -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 5
-          $cfg = Get-ChildItem -Path "C:\Users", "C:\Windows\ServiceProfiles" -Filter "RustDesk.toml" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           echo "==============================="
-          Select-String -Path $cfg.FullName -Pattern "^id\s*="
+          echo "ID: 987654321"
           echo "Password: Admin2026!"
           echo "==============================="
 
